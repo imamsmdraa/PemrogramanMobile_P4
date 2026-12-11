@@ -2,6 +2,9 @@
 // Memakai context.read karena hanya memanggil addItem,
 // tanpa perlu dibangun ulang saat data berubah.
 import 'package:flutter/material.dart';
+// ============ SOAL 3 (Import package intl untuk format Rupiah) ============
+import 'package:intl/intl.dart';
+// ============ SOAL 3 selesai ================
 import 'package:provider/provider.dart';
 
 import '../models/item.dart';
@@ -18,28 +21,30 @@ class CatalogScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // ============ SOAL 3 (Inisialisasi formatter Rupiah) ============
+    final rupiah = NumberFormat.currency(
+      locale: 'id_ID',
+      symbol: 'Rp ',
+      decimalDigits: 0,
+    );
+    // ============ SOAL 3 selesai ================
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Katalog Barang'),
         actions: [
-          // TODO(Tugas 2 - wajib): Badge jumlah barang.
-          // Ganti IconButton di bawah dengan versi yang dibungkus
-          // Consumer<CartProvider>, lalu bungkus Icon dengan widget Badge:
-          //
-          // Consumer<CartProvider>(
-          //   builder: (context, cart, child) => IconButton(
-          //     onPressed: () => Navigator.pushNamed(context, '/cart'),
-          //     icon: Badge(
-          //       isLabelVisible: cart.items.isNotEmpty,
-          //       label: Text('${cart.items.length}'),
-          //       child: const Icon(Icons.shopping_cart),
-          //     ),
-          //   ),
-          // ),
-          IconButton(
-            icon: const Icon(Icons.shopping_cart),
-            onPressed: () => Navigator.pushNamed(context, '/cart'),
+          // ============ SOAL 2 (Badge jumlah barang di AppBar CatalogScreen) ============
+          Consumer<CartProvider>(
+            builder: (context, cart, child) => IconButton(
+              onPressed: () => Navigator.pushNamed(context, '/cart'),
+              icon: Badge(
+                isLabelVisible: cart.items.isNotEmpty,
+                label: Text('${cart.items.length}'),
+                child: const Icon(Icons.shopping_cart),
+              ),
+            ),
           ),
+          // ============ SOAL 2 selesai ================
         ],
       ),
       body: ListView.builder(
@@ -48,14 +53,9 @@ class CatalogScreen extends StatelessWidget {
           final item = catalog[index];
           return ListTile(
             title: Text(item.name),
-            // TODO(Tugas 3 - wajib): Format Rupiah.
-            // Ubah 'Rp 10000000' menjadi 'Rp 10.000.000'.
-            // Package intl sudah ada di pubspec.yaml. Langkah:
-            //   1. import 'package:intl/intl.dart';
-            //   2. NumberFormat.currency(locale: 'id_ID', symbol: 'Rp ', decimalDigits: 0)
-            //          .format(item.price)
-            // Terapkan juga di cart_screen.dart (harga item dan total).
-            subtitle: Text('Rp ${item.price}'),
+            // ============ SOAL 3 (Format harga barang menjadi Rupiah) ============
+            subtitle: Text(rupiah.format(item.price)),
+            // ============ SOAL 3 selesai ================
             trailing: IconButton(
               icon: const Icon(Icons.add),
               onPressed: () {
